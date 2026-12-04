@@ -798,24 +798,8 @@ function setTaskDueToNow(id) {
   render();
 }
 
-/** Swipe right: Cookbook +1 month, Shopping cart +7 days, else set due to now. */
+/** Swipe right: set due to now (all lists). */
 function handleSwipeRight(id) {
-  const t = state.tasks.find((x) => x.id === id);
-  if (!t || t.done) return;
-  if (isCookbookTask(t)) {
-    t.due = addOneMonthToDue(t.due);
-    t.updatedAt = nowIso();
-    saveTasks();
-    render();
-    return;
-  }
-  if (isShoppingCartTask(t)) {
-    t.due = addDaysToDue(t.due, 7);
-    t.updatedAt = nowIso();
-    saveTasks();
-    render();
-    return;
-  }
   setTaskDueToNow(id);
 }
 
@@ -1190,17 +1174,16 @@ function renderCard(t, forceOverdueStyle) {
     subCount = `<span class="meta-subcount">${ICONS.subdone}${doneN}/${t.subtasks.length}</span>`;
   }
 
-  const swipeRightLabel = isCookbookTask(t)
-    ? "+1 month"
-    : isShoppingCartTask(t)
-      ? "+7 days"
-      : "Set to now";
-  const shoppingClass = isShoppingCartTask(t) ? " shopping-cart" : "";
+  const listToneClass = isShoppingCartTask(t)
+    ? " shopping-cart"
+    : isCookbookTask(t)
+      ? " cookbook"
+      : "";
   return `
     <div class="task-card-wrap" data-id="${t.id}">
-      <div class="task-swipe-label swipe-now">${swipeRightLabel}</div>
+      <div class="task-swipe-label swipe-now">Set to now</div>
       <div class="task-swipe-label swipe-delete">Delete</div>
-      <article class="task-card${shoppingClass}" data-id="${t.id}">
+      <article class="task-card${listToneClass}" data-id="${t.id}">
         <div class="task-row${t.done ? " done" : ""}">
           <button type="button" class="check${t.done ? " checked" : ""}" data-action="toggle" aria-label="Mark complete">
             ${t.done ? ICONS.checked : ICONS.empty}

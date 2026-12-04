@@ -223,6 +223,19 @@ body {
   background: #f3ecd8;
 }
 
+.task-card.cookbook {
+  background: #e6ecd8;
+}
+
+.task-card.cookbook .defer-btn {
+  background: #e6ecd8;
+  border-left-color: #d5dcc6;
+}
+
+.task-card.cookbook .defer-btn:active {
+  background: #dce4cc;
+}
+
 .task-row {
   display: flex;
   align-items: stretch;
